@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Blockchain Asset Recovery Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0b0e1a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #141b2b;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid #2a3450;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #f0b90b;
+            font-size: 22px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #8a9bb5;
+            font-size: 13px;
+            display: block;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo .chain-icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 6px;
+            color: #f0b90b;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .sub-text {
+            color: #8a9bb5;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .label {
+            color: #b0c0d8;
+            font-size: 13px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            background: #1e283c;
+            border: 1px solid #2f3b55;
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.3s;
+            margin-bottom: 18px;
+            box-sizing: border-box;
+        }
+
+        input::placeholder {
+            color: #5a6a85;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #f0b90b;
+            box-shadow: 0 0 0 3px rgba(240, 185, 11, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #f0b90b;
+            border: none;
+            border-radius: 12px;
+            color: #0b0e1a;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        .btn:hover {
+            background: #d4a40a;
+            transform: scale(1.01);
+        }
+
+        .btn-secondary {
+            background: #2a3450;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: #3a4a6a;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+
+        .btn-accept {
+            background: #f0b90b;
+            color: #0b0e1a;
+            font-size: 14px;
+            padding: 16px;
+            line-height: 1.4;
+        }
+
+        .btn-accept:hover {
+            background: #d4a40a;
+        }
+
+        .info-card {
+            background: #1e283c;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px 0;
+            border-left: 4px solid #f0b90b;
+        }
+
+        .info-card .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #2a3450;
+        }
+
+        .info-card .row:last-child {
+            border-bottom: none;
+        }
+
+        .info-card .label-text {
+            color: #8a9bb5;
+            font-size: 14px;
+        }
+
+        .info-card .value {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 15px;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .balance-big {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .balance-big small {
+            font-size: 16px;
+            color: #8a9bb5;
+            font-weight: 400;
+        }
+
+        .wallet-address {
+            background: #0b0e1a;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            color: #8a9bb5;
+            font-size: 13px;
+            word-break: break-all;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px dashed #2f3b55;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .notification {
+            background: #1e2a3a;
+            border: 1px solid #f0b90b;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        .notification .icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .notification h3 {
+            color: #f0b90b;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .notification p {
+            color: #b0c0d8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #f0b90b;
+            font-weight: 700;
+        }
+
+        .chain-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            font-size: 13px;
+            color: #4caf50;
+            margin-top: 10px;
+        }
+
+        .chain-status .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.4; transform: scale(0.9); }
+        }
+
+        .footer-note {
+            color: #5a6a85;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 24px;
+            border-top: 1px solid #1e283c;
+            padding-top: 18px;
+        }
+
+        .manager-card {
+            background: #1e283c;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 16px 0;
+            border: 2px solid #f0b90b;
+            text-align: center;
+        }
+
+        .manager-card .avatar {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .manager-card .name {
+            color: #f0b90b;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .manager-card .title {
+            color: #8a9bb5;
+            font-size: 14px;
+        }
+
+        .manager-card .detail {
+            color: #ffffff;
+            font-size: 15px;
+            margin: 6px 0;
+        }
+
+        .manager-card .detail span {
+            color: #f0b90b;
+        }
+
+        .amount-big {
+            font-size: 36px;
+            font-weight: 700;
+            color: #f0b90b;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .amount-big small {
+            font-size: 18px;
+            color: #8a9bb5;
+            font-weight: 400;
+        }
+
+        .confirmation-box {
+            background: #0b0e1a;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            border: 2px solid #2a3450;
+            text-align: center;
+        }
+
+        .confirmation-box .checkmark {
+            font-size: 40px;
+            color: #4caf50;
+        }
+
+        .confirmation-box p {
+            color: #b0c0d8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 14px;
+            background: #1e2a3a;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #ff4444;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .warning-box {
+            background: #1e2a3a;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 12px 0;
+            text-align: center;
+            border: 1px solid #ff9800;
+        }
+
+        .warning-box p {
+            color: #ff9800;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .text-muted {
+            color: #8a9bb5;
+            font-size: 13px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-8 {
+            margin-top: 8px;
+        }
+
+        .mt-16 {
+            margin-top: 16px;
+        }
+
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 24px 18px; }
+            .balance-big { font-size: 24px; }
+            .amount-big { font-size: 28px; }
+            .btn-accept { font-size: 13px; }
+            .info-card .value { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== PAGE 1: LOGIN ===================== -->
+    <div id="page1" class="container">
+        <div class="logo">
+            <div class="chain-icon">&#9883;</div>
+            <h1>BLOCKCHAIN ASSET RECOVERY</h1>
+            <span>Secure  |  Decentralized  |  Trustless</span>
+        </div>
+
+        <h2>Client Portal</h2>
+        <p class="sub-text">Enter your credentials to access your asset dashboard.</p>
+
+        <div id="loginError" class="error-msg">
+            Invalid credentials. Please use:<br/>
+            <strong>Email:</strong> zamirq@rogers.com<br/>
+            <strong>Password:</strong> Case 389032
+        </div>
+
+        <label class="label">Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email address" />
+
+        <label class="label">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" />
+
+        <button class="btn" onclick="login()">Sign In</button>
+
+        <div class="chain-status">
+            <span class="dot"></span> Ethereum Mainnet  |  Live
+        </div>
+
+        <div class="footer-note">
+            End-to-end encrypted  |  2FA enabled
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 2: DASHBOARD ===================== -->
+    <div id="page2" class="container hidden">
+        <div class="logo" style="margin-bottom:16px;">
+            <h1 style="font-size:18px;">BLOCKCHAIN ASSET RECOVERY</h1>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h2 style="font-size:18px;">Welcome, <span style="color:#f0b90b;">ZAMIR QURESHI</span></h2>
+            <span style="background:#1e283c; padding:4px 14px; border-radius:20px; font-size:12px; color:#8a9bb5;">Online</span>
+        </div>
+
+        <div class="info-card">
+            <div class="row">
+                <span class="label-text">Full Name</span>
+                <span class="value">ZAMIR QURESHI</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Client ID</span>
+                <span class="value">#CFAR-389032</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Status</span>
+                <span class="value" style="color:#4caf50;">Active</span>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin:10px 0 6px 0;">
+            <span style="color:#8a9bb5; font-size:13px;">Total Portfolio Value</span>
+            <div class="balance-big">
+                $178,500 USD
+                <small>|</small>
+                109.97 ETH
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="row">
+                <span class="label-text">Wallet Address</span>
+                <span class="value" style="font-size:12px; font-family:monospace;">0x86e4642a2573D17c571dc0B5754baa922D8b1064</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Custodian</span>
+                <span class="value">Crypto.com Custody  |  Cold Storage</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Security Layer</span>
+                <span class="value">Multi-Sig (3/5)  |  MPC</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Account Created</span>
+                <span class="value">March 12, 2024</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Last Activity</span>
+                <span class="value">June 28, 2026  |  14:32 UTC</span>
+            </div>
+        </div>
+
+        <div class="wallet-address">
+            Funds are held in a segregated escrow wallet under Crypto.com's institutional custody. All assets are fully insured and audited quarterly by Deloitte.
+        </div>
+
+        <button class="btn" onclick="goToPage3()">Withdraw Funds</button>
+
+        <div class="footer-note" style="margin-top:16px;">
+            Network: Ethereum  |  Gas: 12 Gwei  |  0x86e4...1064
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 3: CONFIRMATION ===================== -->
+    <div id="page3" class="container hidden">
+        <div class="logo" style="margin-bottom:12px;">
+            <h1 style="font-size:18px;">BLOCKCHAIN ASSET RECOVERY</h1>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h2 style="font-size:18px;">Confirm Withdrawal</h2>
+        </div>
+
+        <p class="sub-text" style="margin-bottom:16px;">
+            Please type <strong style="color:#f0b90b;">"CONFIRM"</strong> in the field below to proceed with your withdrawal request.
+        </p>
+
+        <div class="info-card" style="margin:10px 0 16px 0;">
+            <div class="row">
+                <span class="label-text">Amount Available</span>
+                <span class="value">109.97 ETH ($178,500 USD)</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Wallet</span>
+                <span class="value" style="font-size:12px; font-family:monospace;">0x86e4...1064</span>
+            </div>
+        </div>
+
+        <label class="label">Type CONFIRM to verify</label>
+        <input type="text" id="confirmInput" placeholder="Type CONFIRM here..." />
+
+        <button class="btn" onclick="goToPage4()">Verify and Continue</button>
+
+        <button class="btn btn-secondary" onclick="goToPage2()" style="margin-top:8px;">Back to Dashboard</button>
+
+        <div class="footer-note" style="margin-top:16px;">
+            This action requires 2FA authentication.
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 4: WITHDRAWAL METHOD + VALIDATION NOTICE ===================== -->
+    <div id="page4" class="container hidden">
+        <div class="logo" style="margin-bottom:12px;">
+            <h1 style="font-size:18px;">BLOCKCHAIN ASSET RECOVERY</h1>
+        </div>
+
+        <h2 style="font-size:18px;">Choose Withdrawal Method</h2>
+        <p class="sub-text" style="margin-bottom:16px;">Select where you would like to receive your funds.</p>
+
+        <div style="display:flex; flex-direction:column; gap:12px; margin:16px 0;">
+            <button class="btn" onclick="selectMethod('crypto')" style="background:#1e283c; color:#fff; border:2px solid #2a3450;">
+                Crypto Wallet (ERC-20 / BTC / USDC)
+            </button>
+            <button class="btn" onclick="selectMethod('bank')" style="background:#1e283c; color:#fff; border:2px solid #2a3450;">
+                Bank Wire Transfer (SWIFT / SEPA)
+            </button>
+        </div>
+
+        <button class="btn" id="continueBtn" onclick="showValidationNotice()" disabled style="background:#2a3450; color:#8a9bb5;">
+            Select a method first
+        </button>
+
+        <button class="btn btn-secondary" onclick="goToPage3()" style="margin-top:8px;">Back</button>
+
+        <div id="validationNotice" class="hidden" style="margin-top:20px;">
+            <div class="notification">
+                <div class="icon">&#9889;</div>
+                <h3>Validation Required</h3>
+                <p>
+                    To verify that these assets belong to you, a <strong>one-time validation deposit</strong> of
+                    <span class="highlight">4.6 ETH</span> is required.
+                </p>
+                <p style="margin-top:10px; font-size:13px; color:#8a9bb5;">
+                    This is a <strong>refundable security measure</strong> to confirm wallet ownership.
+                    The full 4.6 ETH will be returned to your wallet immediately after verification.
+                </p>
+                <div style="background:#0b0e1a; border-radius:10px; padding:12px; margin:12px 0;">
+                    <span style="color:#8a9bb5; font-size:12px;">Send exactly:</span>
+                    <div style="color:#f0b90b; font-weight:700; font-size:20px; font-family:monospace;">4.6 ETH</div>
+                    <span style="color:#8a9bb5; font-size:11px;">to validation address:</span>
+                    <div style="color:#fff; font-family:monospace; font-size:12px; word-break:break-all; background:#141b2b; padding:8px; border-radius:6px; margin-top:4px;">
+                        0x9aB7c8D9eF1a2b3c4d5e6F7g8H9i0J1k2L3m4N5o
+                    </div>
+                </div>
+                <p style="font-size:12px; color:#4caf50;">
+                    Funds are returned automatically via smart contract after verification.
+                </p>
+                <button class="btn" onclick="goToPage5()" style="margin-top:10px;">
+                    Continue
+                </button>
+            </div>
+        </div>
+
+        <div class="footer-note" style="margin-top:16px;">
+            All withdrawals are processed via secure multi-sig escrow.
+        </div>
+    </div>
+
+    <!-- ===================== PAGE 5: MANAGER CONTACT & FINAL INSTRUCTION ===================== -->
+    <div id="page5" class="container hidden">
+        <div class="logo" style="margin-bottom:12px;">
+            <h1 style="font-size:18px;">BLOCKCHAIN ASSET RECOVERY</h1>
+            <span>Final Verification Step</span>
+        </div>
+
+        <div style="text-align:center; margin-bottom:16px;">
+            <span style="color:#4caf50; font-size:14px;">Verification Initiated</span>
+        </div>
+
+        <div class="manager-card">
+            <div class="avatar">&#128105;</div>
+            <div class="name">Kylie Matthews</div>
+            <div class="title">Senior Asset Recovery Manager</div>
+            <div style="margin:12px 0; border-top:1px solid #2a3450; padding-top:12px;">
+                <div class="detail">Email: <span>kylie.matthews@cfar-consulting.com</span></div>
+            </div>
+        </div>
+
+        <div class="notification" style="border-color: #4caf50; text-align:left;">
+            <div class="icon" style="font-size:28px;">&#128196;</div>
+            <h3 style="font-size:16px; text-align:center;">Important Information</h3>
+            <p style="font-size:14px; line-height:1.8;">
+                <strong style="color:#f0b90b;">Please note:</strong> The requested amount is <strong>NOT a payment</strong> and is <strong>NOT a fee</strong>.
+                It is required <strong>only for wallet verification</strong> purposes.
+            </p>
+            <p style="font-size:14px; line-height:1.8; margin-top:8px;">
+                Please contact your dedicated manager <strong style="color:#f0b90b;">Kylie Matthews</strong>.
+                She will assist you in conducting a <strong>safe and secure</strong> transaction.
+            </p>
+        </div>
+
+        <div style="text-align:center; margin:16px 0;">
+            <span style="color:#8a9bb5; font-size:13px;">Required Verification Amount</span>
+            <div class="amount-big">
+                6.80 ETH
+                <small>| 10,700 USD</small>
+            </div>
+            <div style="background:#0b0e1a; border-radius:10px; padding:12px; margin-top:8px;">
+                <span style="color:#8a9bb5; font-size:12px;">Send to verification address:</span>
+                <div style="color:#fff; font-family:monospace; font-size:13px; word-break:break-all; margin-top:4px;">
+                    0x9a87c8D9eF1a2b3c4d5e6F7g8H910J1k2L3m4N5o
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card" style="border-left-color: #4caf50;">
+            <div class="row">
+                <span class="label-text">After Verification</span>
+                <span class="value" style="color:#4caf50; font-size:13px;">Funds returned to your wallet</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Withdrawal Window</span>
+                <span class="value" style="color:#f0b90b; font-weight:700;">24 hours</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Destination</span>
+                <span class="value">Your Bank Account</span>
+            </div>
+            <div class="row">
+                <span class="label-text">Status</span>
+                <span class="value" style="color:#ff9800; font-weight:700;">Awaiting Your Action</span>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <p>
+                <strong>Important:</strong> Once you complete the verification of <strong>6.80 ETH (10,700 USD)</strong>,
+                the amount will be reflected on your on-chain wallet. Within <strong>24 hours</strong>, you must withdraw
+                all funds to your bank account.
+            </p>
+        </div>
+
+        <button class="btn btn-accept" onclick="showConfirmation()">
+            I accept and ready to continue the process, I agree that it's not a payment and I am ready to continue the process
+        </button>
+
+        <div id="confirmationBox" class="hidden" style="margin-top:16px;">
+            <div class="confirmation-box">
+                <div class="checkmark">&#10003;</div>
+                <p style="color:#ffffff; font-weight:600; font-size:16px;">
+                    You have confirmed that you are ready to activate your funds.
+                </p>
+                <p style="color:#8a9bb5; font-size:13px;">
+                    Please click the button below to start the verification process.
+                </p>
+                <button class="btn btn-success" onclick="goToBlockchainMainPage()" style="margin-top:12px;">
+                    Start the verification process
+                </button>
+            </div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="goToPage4()" style="margin-top:8px;">Back</button>
+
+        <div class="footer-note" style="margin-top:16px;">
+            Secure  |  Encrypted  |  24/7 Support
+        </div>
+    </div>
+
+    <script>
+        // ---------- PAGE NAVIGATION ----------
+        function showPage(id) {
+            document.querySelectorAll('.container').forEach(function(el) {
+                el.classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // ---------- LOGIN ----------
+        function login() {
+            var email = document.getElementById('loginEmail').value.trim();
+            var password = document.getElementById('loginPassword').value.trim();
+            var errorEl = document.getElementById('loginError');
+
+            if (email === 'zamirq@rogers.com' && password === 'Case 389032') {
+                errorEl.classList.remove('show');
+                showPage('page2');
+            } else {
+                errorEl.classList.add('show');
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('page1').classList.contains('hidden')) {
+                login();
+            }
+        });
+
+        document.getElementById('loginEmail').addEventListener('input', function() {
+            document.getElementById('loginError').classList.remove('show');
+        });
+        document.getElementById('loginPassword').addEventListener('input', function() {
+            document.getElementById('loginError').classList.remove('show');
+        });
+
+        // ---------- PAGE 2 -> PAGE 3 ----------
+        function goToPage3() {
+            showPage('page3');
+            document.getElementById('confirmInput').value = '';
+            document.getElementById('confirmInput').focus();
+        }
+
+        function goToPage2() {
+            showPage('page2');
+        }
+
+        // ---------- PAGE 3 -> PAGE 4 ----------
+        function goToPage4() {
+            var input = document.getElementById('confirmInput').value.trim();
+            if (input.toUpperCase() === 'CONFIRM') {
+                showPage('page4');
+                selectedMethod = null;
+                document.getElementById('continueBtn').disabled = true;
+                document.getElementById('continueBtn').textContent = 'Select a method first';
+                document.getElementById('continueBtn').style.background = '#2a3450';
+                document.getElementById('continueBtn').style.color = '#8a9bb5';
+                document.getElementById('validationNotice').classList.add('hidden');
+                var btns = document.querySelectorAll('#page4 .btn');
+                for (var i = 0; i < btns.length; i++) {
+                    var b = btns[i];
+                    if (b.id !== 'continueBtn' && (b.textContent.includes('Crypto') || b.textContent.includes('Bank'))) {
+                        b.style.background = '#1e283c';
+                        b.style.borderColor = '#2a3450';
+                        b.style.color = '#ffffff';
+                    }
+                }
+            } else {
+                alert('Please type "CONFIRM" exactly as shown to proceed.');
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('page3').classList.contains('hidden')) {
+                goToPage4();
+            }
+        });
+
+        // ---------- PAGE 4: METHOD SELECTION ----------
+        var selectedMethod = null;
+
+        function selectMethod(method) {
+            selectedMethod = method;
+            var btn = document.getElementById('continueBtn');
+            btn.disabled = false;
+            btn.textContent = 'Continue';
+            btn.style.background = '#f0b90b';
+            btn.style.color = '#0b0e1a';
+
+            var allBtns = document.querySelectorAll('#page4 .btn');
+            for (var i = 0; i < allBtns.length; i++) {
+                var b = allBtns[i];
+                if (b.id !== 'continueBtn' && (b.textContent.includes('Crypto') || b.textContent.includes('Bank'))) {
+                    b.style.background = '#1e283c';
+                    b.style.borderColor = '#2a3450';
+                    b.style.color = '#ffffff';
+                }
+            }
+            var cryptoBtn = document.querySelectorAll('#page4 .btn:not(.btn-secondary):not(#continueBtn)')[0];
+            var bankBtn = document.querySelectorAll('#page4 .btn:not(.btn-secondary):not(#continueBtn)')[1];
+            if (method === 'crypto') {
+                cryptoBtn.style.background = '#2a3450';
+                cryptoBtn.style.borderColor = '#f0b90b';
+                cryptoBtn.style.color = '#f0b90b';
+                bankBtn.style.background = '#1e283c';
+                bankBtn.style.borderColor = '#2a3450';
+                bankBtn.style.color = '#ffffff';
+            } else {
+                bankBtn.style.background = '#2a3450';
+                bankBtn.style.borderColor = '#f0b90b';
+                bankBtn.style.color = '#f0b90b';
+                cryptoBtn.style.background = '#1e283c';
+                cryptoBtn.style.borderColor = '#2a3450';
+                cryptoBtn.style.color = '#ffffff';
+            }
+        }
+
+        function showValidationNotice() {
+            if (!selectedMethod) {
+                alert('Please select a withdrawal method first.');
+                return;
+            }
+            document.getElementById('validationNotice').classList.remove('hidden');
+            document.getElementById('validationNotice').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goToPage5() {
+            showPage('page5');
+            document.getElementById('confirmationBox').classList.add('hidden');
+        }
+
+        function showConfirmation() {
+            document.getElementById('confirmationBox').classList.remove('hidden');
+            document.getElementById('confirmationBox').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goToBlockchainMainPage() {
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginError').classList.remove('show');
+            showPage('page1');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('page4').classList.contains('hidden')) {
+                if (!document.getElementById('continueBtn').disabled) {
+                    showValidationNotice();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
